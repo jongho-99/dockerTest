@@ -1,0 +1,88 @@
+.calculator {
+  background: linear-gradient(145deg, #3a3a3a, #2d2d2d);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 
+    10px 10px 30px #1a1a1a,
+    -5px -5px 20px #404040;
+  width: 340px;
+}
+
+.display {
+  background: #1a1a1a;
+  color: #7ec8e3;
+  font-size: 48px;
+  text-align: right;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  font-family: 'Courier New', monospace;
+  border: 1px solid #333;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+button {
+  height: 60px;
+  font-size: 22px;
+  font-weight: 500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  font-family: 'Arial', sans-serif;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+button:active {
+  transform: scale(0.96);
+  box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.digit {
+  background: linear-gradient(145deg, #4a4a4a, #3d3d3d);
+  color: #ffffff;
+  box-shadow: 
+    3px 3px 8px #252525,
+    -2px -2px 6px #555555;
+}
+
+.operator {
+  background: linear-gradient(145deg, #5a7a9a, #4a6080);
+  color: #ffffff;
+  box-shadow: 
+    3px 3px 8px #252525,
+    -2px -2px 6px #555555;
+}
+
+.clear {
+  background: linear-gradient(145deg, #8a5a5a, #704040);
+  color: #ffffff;
+  box-shadow: 
+    3px 3px 8px #252525,
+    -2px -2px 6px #555555;
+}
+
+.equals {
+  background: linear-gradient(145deg, #4a7a5a, #406040);
+  color: #ffffff;
+  box-shadow: 
+    3px 3px 8px #252525,
+    -2px -2px 6px #555555;
+}
+
+.zero {
+  grid-column: span 2;
+}

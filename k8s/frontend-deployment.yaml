@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: calculator-frontend
+  labels:
+    app: calculator-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: calculator-frontend
+  template:
+    metadata:
+      labels:
+        app: calculator-frontend
+    spec:
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: app
+                  operator: In
+                  values:
+                  - calculator-frontend
+              topologyKey: kubernetes.io/hostname
+      containers:
+      - name: frontend
+        image: calculator-frontend3:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 3001
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "250m"

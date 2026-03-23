@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: calculator-backend
+  labels:
+    app: calculator-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: calculator-backend
+  template:
+    metadata:
+      labels:
+        app: calculator-backend
+    spec:
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: app
+                  operator: In
+                  values:
+                  - calculator-backend
+              topologyKey: kubernetes.io/hostname
+      containers:
+      - name: backend
+        image: calculator-backend3:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8081
+        env:
+        - name: SPRING_PROFILES_ACTIVE
+          value: "prod"
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
